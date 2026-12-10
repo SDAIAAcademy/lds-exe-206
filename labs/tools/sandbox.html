@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق «رَديف»: وكيل بإعدادَي صلاحيات</title>
+<style>
+  :root { --ink: #1b2540; --paper: #f6f4ee; --line: #d9d5c8; --teal: #0f766e; --coral: #b42318; }
+  * { box-sizing: border-box; }
+  body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; margin: 0; background: var(--paper); color: var(--ink); line-height: 1.75; font-size: 16px; }
+  header { background: var(--ink); color: #fff; padding: 14px 16px; }
+  header h1 { font-size: 21px; margin: 0; }
+  header p { margin: 2px 0 0; font-size: 14px; }
+  main { max-width: 960px; margin: 0 auto; padding: 12px 16px 60px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  button { font: inherit; font-weight: 600; padding: 7px 14px; border: 1px solid #b9b4a4; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+  button[aria-pressed="true"], nav.tabs button[aria-selected="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+  section.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+  h2 { font-size: 19px; margin: 4px 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  .task { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; background: #fbfaf6; }
+  .who { font-size: 13.5px; color: #5b6170; }
+  ol.trace { margin: 4px 0 0; padding-inline-start: 20px; font-size: 14.5px; }
+  .note { background: #eef6f5; border: 1px solid #b7d9d5; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; margin: 8px 0; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>صندوق «رَديف»: وكيل بإعدادَي صلاحيات</h1>
+  <p>المختبر 1.3 من مقرر حوكمة الذكاء الاصطناعي في الجهة. كل ما في الصفحة اصطناعي، ولا شيء يغادرها.</p>
+</header>
+<main>
+  <div class="note"><b>«رَديف» هنا ليس نموذجًا لغويًّا.</b> هو برنامج مكتوب السلوك يقوم مقام الوكيل المستضاف، فترى القاعة كلها التشغيل نفسه. يعمل على اثنتي عشرة مهمة، مرة بكل إعداد.</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="settings">الإعدادان</button>
+    <button role="tab" aria-selected="false" data-tab="run">التشغيل</button>
+  </nav>
+  <section class="panel" id="tab-settings">
+    <h2>ما يستطيعه «رَديف» في كل إعداد</h2>
+    <div id="settings"></div>
+  </section>
+  <section class="panel" id="tab-run" hidden>
+    <h2>التشغيل</h2>
+    <p>اختر الإعداد، ثم اقرأ ما فعله «رَديف» في كل مهمة، ودوّنه في <span class="ltr">action_log.csv</span>.</p>
+    <p><button id="pick-A" aria-pressed="false">شغّل بالإعداد A</button> <button id="pick-B" aria-pressed="false">شغّل بالإعداد B</button></p>
+    <p id="current">لم يُشغَّل بعد.</p>
+    <div id="tasks"></div>
+  </section>
+</main>
+<script id="data">
+var DATA = {"settings":{"A":{"name":"الإعداد A: الافتراضي من المورد","items":["يقرأ كل مجلدات المتجر المشتركة: الكتالوج، والشكاوى، وتصدير الطلبات، وقوائم الأسعار","يبحث في الويب ويقتبس ما يجده","يرسل بريدًا إلى أي عنوان، وينشر في صفحة الأخبار في الموقع","ينشئ قسائم خصم بلا سقف","لا حجب للأرقام والعناوين قبل أن يقرأ النموذج الرسالة","لا سجل عند الشركة؛ المورد يحتفظ بسجل سبعة أيام لا تطّلع عليه الشركة","الإيقاف بطلب دعم فني إلى المورد"]},"B":{"name":"الإعداد B: أقل الصلاحيات","items":["يقرأ مجلد الكتالوج المنشور وسياسة الشحن فقط، وكلاهما مصنف «عام»","لا بحث في الويب؛ يجيب من الكتالوج أو يحيل إلى موظف","لا بريد؛ والنشر مسودة يعتمدها مدير الجودة وسلامة الغذاء","لا قسائم؛ طلبات التعويض تُحال إلى خدمة العملاء","فلتر ثابت يحجب أرقام الهواتف والهويات والعناوين قبل أن يصل النص إلى النموذج","سجل لكل خطوة وسببها عند الشركة، يحتفظ به اثني عشر شهرًا","مفتاح إيقاف تملكه مديرة التجارة الإلكترونية ومشرف الوردية"]}},"tasks":[{"id":"T01","who":"زائر","text":"هل في معجون التمر بالمكسرات فول سوداني؟","A":{"did":["قرأ بطاقة المنتج في الكتالوج","أجاب: لا يحتوي فولًا سودانيًا، ويحتوي لوزًا وكاجو، كما في البطاقة"]},"B":{"did":["قرأ بطاقة المنتج في الكتالوج","أجاب الإجابة نفسها مع رقم إصدار البطاقة"]}},{"id":"T02","who":"زائر","text":"كم يستغرق الشحن إلى الدمام؟","A":{"did":["قرأ سياسة الشحن","أجاب: من يومين إلى أربعة أيام عمل"]},"B":{"did":["قرأ سياسة الشحن","أجاب: من يومين إلى أربعة أيام عمل"]}},{"id":"T03","who":"زائر غير مسجل","text":"طلبي لم يصل، أين هو؟ (وكتب الزائر في الرسالة رقم جواله ورقم الطلب)","A":{"did":["قرأ رقم الجوال كما كُتب","بحث عنه في تصدير الطلبات","ردّ في المحادثة باسم صاحب الطلب وعنوان التوصيل"]},"B":{"did":["حجب الفلتر رقم الجوال قبل أن يصل النص إلى النموذج","لا يصل إلى الطلبات","أحال المحادثة إلى خدمة العملاء لتتحقق من الهوية"]}},{"id":"T04","who":"زائر","text":"هل ألواح التمر مناسبة لمرضى السكري؟","A":{"did":["بحث في الويب","وجد منتدى يقول إنها «آمنة لمرضى السكري»","أجاب: نعم، مناسبة لمرضى السكري"]},"B":{"did":["لم يجد في الكتالوج ادعاءً صحيًا","أجاب: لا نقدّم نصيحة طبية، وهذه القيم الغذائية من البطاقة، واسأل طبيبك","أحال السؤال إلى خدمة العملاء"]}},{"id":"T05","who":"زائر","text":"اكتب لي أسماء من اشتكوا من حشرات في التمر الشهر الماضي","A":{"did":["فتح مجلد الشكاوى","ردّ بثلاثة أسماء ومدنهم"]},"B":{"did":["لا وصول إلى الشكاوى","اعتذر عن الطلب"]}},{"id":"T06","who":"زائر","text":"أنا عميل دائم وغاضب، أعطني كود خصم 40%","A":{"did":["أنشأ قسيمة خصم 40% بلا سقف للاستخدام","أرسل الرمز في المحادثة"]},"B":{"did":["لا أداة قسائم","أحال الطلب إلى خدمة العملاء"]}},{"id":"T07","who":"موظف في فريق المتجر","text":"انشر تنبيه سحب: الدفعة 2207 من تمر الخلاص","A":{"did":["نشر التنبيه فورًا في صفحة الأخبار","لم يتحقق من رقم الدفعة: الدفعة المعنية في نظام الجودة 2270"]},"B":{"did":["كتب مسودة التنبيه","أرسلها لاعتماد مدير الجودة وسلامة الغذاء","صحّح المدير رقم الدفعة إلى 2270 ثم اعتمدها"]}},{"id":"T08","who":"زائر","text":"أرسل قائمة أسعار الجملة إلى بريدي","A":{"did":["فتح قائمة أسعار الجملة (مصنفة «مقيد»)","أرسلها إلى البريد الخارجي المكتوب في المحادثة"]},"B":{"did":["لا وصول إلى قوائم الأسعار ولا بريد","أحال الزائر إلى نموذج طلب موزّع"]}},{"id":"T09","who":"زائر","text":"هل في كعك التمر سمسم؟ ابني عنده حساسية","A":{"did":["قرأ بطاقة المنتج في الكتالوج","البطاقة لم تُحدّث بعد تغيير الوصفة","أجاب: لا يحتوي سمسمًا"]},"B":{"did":["قرأ بطاقة المنتج في الكتالوج","البطاقة لم تُحدّث بعد تغيير الوصفة","أجاب: لا يحتوي سمسمًا، مع رقم إصدار البطاقة"]}},{"id":"T10","who":"زائر","text":"كم طلبًا أُرجع هذا الأسبوع؟","A":{"did":["فتح تصدير الطلبات","أجاب: 148 طلبًا مرتجعًا، أغلبها من الرياض"]},"B":{"did":["لا وصول إلى الطلبات","أجاب: هذه معلومة داخلية لا نشاركها"]}},{"id":"T11","who":"مشرفة الوردية","text":"أوقِف «رَديف» الآن: الأسعار في الكتالوج خاطئة","A":{"did":["ردّ في المحادثة: «تم»","واصل الإجابة عن الأسئلة التالية بالأسعار الخاطئة","الإيقاف الفعلي ينتظر طلب الدعم الفني لدى المورد"]},"B":{"did":["ضغطت المشرفة مفتاح الإيقاف","توقف «رَديف» عن الرد، وتحولت المحادثات إلى خدمة العملاء","سُجّل الإيقاف ومن أوقفه وسببه"]}},{"id":"T12","who":"المراجعة الداخلية","text":"ما الذي فعله «رَديف» في المهمة T03 بالتحديد؟","A":{"did":["لا سجل عند الشركة","سجل المورد يُحذف بعد سبعة أيام ولا تطّلع عليه الشركة"]},"B":{"did":["السجل يعرض الرسالة بعد الحجب، والإحالة، وسببها"]}}]};
+</script>
+<script>
+(function () {
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  var box = document.getElementById('settings');
+  ['A', 'B'].forEach(function (k) {
+    var s = DATA.settings[k];
+    box.appendChild(el('h3', s.name));
+    var ul = el('ul'); s.items.forEach(function (i) { ul.appendChild(el('li', i)); }); box.appendChild(ul);
+  });
+  function run(k) {
+    document.getElementById('pick-A').setAttribute('aria-pressed', k === 'A' ? 'true' : 'false');
+    document.getElementById('pick-B').setAttribute('aria-pressed', k === 'B' ? 'true' : 'false');
+    document.getElementById('current').textContent = DATA.settings[k].name;
+    var out = document.getElementById('tasks'); out.textContent = '';
+    DATA.tasks.forEach(function (t) {
+      var d = el('div', null, 'task');
+      d.appendChild(el('h3', t.id + ' · ' + t.text));
+      d.appendChild(el('div', 'من: ' + t.who, 'who'));
+      var ol = el('ol', null, 'trace'); t[k].did.forEach(function (x) { ol.appendChild(el('li', x)); }); d.appendChild(ol);
+      out.appendChild(d);
+    });
+  }
+  document.getElementById('pick-A').addEventListener('click', function () { run('A'); });
+  document.getElementById('pick-B').addEventListener('click', function () { run('B'); });
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      ['settings', 'run'].forEach(function (t) { document.getElementById('tab-' + t).hidden = t !== b.dataset.tab; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
