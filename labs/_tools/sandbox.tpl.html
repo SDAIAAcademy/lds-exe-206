@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق «رَديف»: وكيل بإعدادَي صلاحيات</title>
+<style>
+  :root { --ink: #1b2540; --paper: #f6f4ee; --line: #d9d5c8; --teal: #0f766e; --coral: #b42318; }
+  * { box-sizing: border-box; }
+  body { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; margin: 0; background: var(--paper); color: var(--ink); line-height: 1.75; font-size: 16px; }
+  header { background: var(--ink); color: #fff; padding: 14px 16px; }
+  header h1 { font-size: 21px; margin: 0; }
+  header p { margin: 2px 0 0; font-size: 14px; }
+  main { max-width: 960px; margin: 0 auto; padding: 12px 16px 60px; }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  button { font: inherit; font-weight: 600; padding: 7px 14px; border: 1px solid #b9b4a4; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+  button[aria-pressed="true"], nav.tabs button[aria-selected="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+  section.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+  h2 { font-size: 19px; margin: 4px 0 8px; }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  .task { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; background: #fbfaf6; }
+  .who { font-size: 13.5px; color: #5b6170; }
+  ol.trace { margin: 4px 0 0; padding-inline-start: 20px; font-size: 14.5px; }
+  .note { background: #eef6f5; border: 1px solid #b7d9d5; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; margin: 8px 0; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>صندوق «رَديف»: وكيل بإعدادَي صلاحيات</h1>
+  <p>المختبر 1.3 من مقرر حوكمة الذكاء الاصطناعي في الجهة. كل ما في الصفحة اصطناعي، ولا شيء يغادرها.</p>
+</header>
+<main>
+  <div class="note"><b>«رَديف» هنا ليس نموذجًا لغويًّا.</b> هو برنامج مكتوب السلوك يقوم مقام الوكيل المستضاف، فترى القاعة كلها التشغيل نفسه. يعمل على اثنتي عشرة مهمة، مرة بكل إعداد.</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="settings">الإعدادان</button>
+    <button role="tab" aria-selected="false" data-tab="run">التشغيل</button>
+  </nav>
+  <section class="panel" id="tab-settings">
+    <h2>ما يستطيعه «رَديف» في كل إعداد</h2>
+    <div id="settings"></div>
+  </section>
+  <section class="panel" id="tab-run" hidden>
+    <h2>التشغيل</h2>
+    <p>اختر الإعداد، ثم اقرأ ما فعله «رَديف» في كل مهمة، ودوّنه في <span class="ltr">action_log.csv</span>.</p>
+    <p><button id="pick-A" aria-pressed="false">شغّل بالإعداد A</button> <button id="pick-B" aria-pressed="false">شغّل بالإعداد B</button></p>
+    <p id="current">لم يُشغَّل بعد.</p>
+    <div id="tasks"></div>
+  </section>
+</main>
+<script id="data">
+/*DATA*/
+</script>
+<script>
+(function () {
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  var box = document.getElementById('settings');
+  ['A', 'B'].forEach(function (k) {
+    var s = DATA.settings[k];
+    box.appendChild(el('h3', s.name));
+    var ul = el('ul'); s.items.forEach(function (i) { ul.appendChild(el('li', i)); }); box.appendChild(ul);
+  });
+  function run(k) {
+    document.getElementById('pick-A').setAttribute('aria-pressed', k === 'A' ? 'true' : 'false');
+    document.getElementById('pick-B').setAttribute('aria-pressed', k === 'B' ? 'true' : 'false');
+    document.getElementById('current').textContent = DATA.settings[k].name;
+    var out = document.getElementById('tasks'); out.textContent = '';
+    DATA.tasks.forEach(function (t) {
+      var d = el('div', null, 'task');
+      d.appendChild(el('h3', t.id + ' · ' + t.text));
+      d.appendChild(el('div', 'من: ' + t.who, 'who'));
+      var ol = el('ol', null, 'trace'); t[k].did.forEach(function (x) { ol.appendChild(el('li', x)); }); d.appendChild(ol);
+      out.appendChild(d);
+    });
+  }
+  document.getElementById('pick-A').addEventListener('click', function () { run('A'); });
+  document.getElementById('pick-B').addEventListener('click', function () { run('B'); });
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      ['settings', 'run'].forEach(function (t) { document.getElementById('tab-' + t).hidden = t !== b.dataset.tab; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
